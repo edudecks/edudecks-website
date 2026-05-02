@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduDecks - CAPS Study Materials for Grades 4-6 | South Africa</title>
+    <meta name="description" content="Interactive CAPS-aligned study materials and flashcards for Grades 4-6. Bilingual (English/Afrikaans). Space to doodle, notes & mind maps. Only R79 per subject.">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FFFEF9;
+            --charcoal: #2C2C2C;
+            --blue: #A8DADC;
+            --green: #B8E6B0;
+            --orange: #FFD6A5;
+            --purple: #D4C5F9;
+            --red: #FFB4A2;
+            --yellow: #FFF4A3;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header/Nav */
+        header {
+            background: white;
+            border-bottom: 3px solid var(--charcoal);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .cta-button {
+            background: var(--orange);
+            color: var(--charcoal);
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 3px solid var(--charcoal);
+            box-shadow: 4px 4px 0 var(--charcoal);
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--charcoal);
+        }
+
+        .cta-button.primary {
+            background: var(--green);
+            font-size: 1.2rem;
+            padding: 16px 48px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #FFFEF9 0%, #FFF4E6 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: var(--yellow);
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: var(--purple);
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .hero h1 .highlight {
+            background: var(--yellow);
+            padding: 4px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            transform: rotate(-1deg);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #555;
+            margin-bottom: 16px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .tagline {
+            background: var(--green);
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 24px 0 40px 0;
+            border: 2px solid var(--charcoal);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .badge-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Product Preview */
+        .product-preview {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .preview-card {
+            background: var(--cream);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid var(--charcoal);
+            box-shadow: 8px 8px 0 var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        .preview-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 var(--charcoal);
+        }
+
+        .preview-card-header {
+            padding: 24px;
+            border-bottom: 3px solid var(--charcoal);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .preview-card-body {
+            padding: 24px;
+        }
+
+        .preview-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .preview-card li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .preview-card li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Examples Section - NEW */
+        .examples {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #FFF9F0 0%, var(--cream) 100%);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .example-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            border: 3px solid var(--charcoal);
+            box-shadow: 6px 6px 0 var(--charcoal);
+        }
+
+        .example-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .example-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .lang-tag {
+            background: var(--blue);
+            padding: 6px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 2px solid var(--charcoal);
+        }
+
+        .example-content {
+            line-height: 1.8;
+        }
+
+        .example-content h4 {
+            font-size: 1.1rem;
+            margin: 16px 0 8px 0;
+            color: var(--orange);
+        }
+
+        .example-highlight {
+            background: var(--yellow);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--cream);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 3px solid var(--charcoal);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--cream);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid var(--charcoal);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 5px var(--yellow);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--orange);
+            color: var(--charcoal);
+            padding: 8px 50px;
+            font-weight: 700;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+            border-top: 2px solid var(--charcoal);
+            border-bottom: 2px solid var(--charcoal);
+        }
+
+        .pricing-header {
+            background: var(--charcoal);
+            color: white;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .pricing-card.featured .pricing-header {
+            background: var(--orange);
+            color: var(--charcoal);
+        }
+
+        .pricing-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .pricing-header .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 24px 0 8px 0;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .pricing-body {
+            padding: 32px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Language Options */
+        .language-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--purple) 0%, #E8DAFF 100%);
+            text-align: center;
+        }
+
+        .language-section h3 {
+            font-size: 2.5rem;
+            margin-bottom: 32px;
+            font-weight: 700;
+        }
+
+        .language-options {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .lang-badge {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 16px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: 3px solid var(--charcoal);
+            box-shadow: 4px 4px 0 var(--charcoal);
+        }
+
+        /* Subjects Grid */
+        .subjects {
+            padding: 80px 0;
+            background: var(--cream);
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .subject-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border: 3px solid var(--charcoal);
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .subject-card.blue { border-top: 8px solid var(--blue); }
+        .subject-card.green { border-top: 8px solid var(--green); }
+        .subject-card.orange { border-top: 8px solid var(--orange); }
+        .subject-card.purple { border-top: 8px solid var(--purple); }
+        .subject-card.red { border-top: 8px solid var(--red); }
+        .subject-card.yellow { border-top: 8px solid var(--yellow); }
+
+        /* Grade Breakdown Section - NEW */
+        .grade-breakdown {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .grade-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .grade-tab {
+            background: var(--cream);
+            border: 3px solid var(--charcoal);
+            padding: 16px 48px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .grade-tab:hover {
+            background: var(--yellow);
+            transform: translateY(-4px);
+        }
+
+        .grade-tab.active {
+            background: var(--orange);
+            box-shadow: 0 4px 0 var(--charcoal);
+        }
+
+        .grade-content-container {
+            position: relative;
+        }
+
+        .grade-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .grade-content.active {
+            display: block;
+        }
+
+        .grade-intro {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 32px;
+            background: linear-gradient(135deg, var(--cream) 0%, #FFF9F0 100%);
+            border-radius: 16px;
+            border: 3px solid var(--charcoal);
+        }
+
+        .grade-intro h3 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .grade-intro p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .subject-list-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .subject-list-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            border: 3px solid var(--charcoal);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .subject-list-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .subject-list-card.blue { border-top: 8px solid var(--blue); }
+        .subject-list-card.green { border-top: 8px solid var(--green); }
+        .subject-list-card.orange { border-top: 8px solid var(--orange); }
+        .subject-list-card.purple { border-top: 8px solid var(--purple); }
+        .subject-list-card.red { border-top: 8px solid var(--red); }
+        .subject-list-card.yellow { border-top: 8px solid var(--yellow); }
+
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .subject-list-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .subject-lang {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .subject-topics {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .subject-topics li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .subject-topics li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .subject-price {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 2px dashed #ddd;
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 1.1rem;
+        }
+
+        .grade-summary {
+            text-align: center;
+            padding: 32px;
+            background: var(--yellow);
+            border-radius: 16px;
+            border: 3px solid var(--charcoal);
+            box-shadow: 6px 6px 0 var(--charcoal);
+        }
+
+        .grade-summary p {
+            font-size: 1.3rem;
+            margin: 8px 0;
+        }
+
+        .grade-summary .savings {
+            color: var(--charcoal);
+            font-size: 1.6rem;
+            margin-top: 16px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 100px 0;
+            background: var(--charcoal);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .payment-option {
+            background: white;
+            padding: 32px 48px;
+            border-radius: 16px;
+            border: 3px solid var(--charcoal);
+            text-align: center;
+            min-width: 280px;
+        }
+
+        .payment-option h4 {
+            color: var(--charcoal);
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .payment-option p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 3px solid var(--orange);
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        .footer-links {
+            margin-top: 16px;
+        }
+
+        .footer-links a {
+            color: var(--orange);
+            text-decoration: none;
+            margin: 0 16px;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .preview-grid,
+            .pricing-grid,
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid,
+            .subjects-grid,
+            .subject-list-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .final-cta h2 {
+                font-size: 2.5rem;
+            }
+
+            .grade-tabs {
+                flex-direction: column;
+            }
+
+            .grade-tab {
+                width: 100%;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 48px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            border: 3px solid var(--charcoal);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--charcoal);
+        }
+
+        .modal-content h3 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .contact-info {
+            background: var(--cream);
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+            border: 2px dashed var(--charcoal);
+        }
+
+        .contact-info p {
+            margin: 12px 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info strong {
+            color: var(--orange);
+        }
+
+        .whatsapp-button {
+            background: #25D366;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            border: 3px solid var(--charcoal);
+            box-shadow: 4px 4px 0 var(--charcoal);
+            margin-top: 16px;
+        }
+
+        .whatsapp-button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--charcoal);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Edu<span>Decks</span></a>
+            <a href="#pricing" class="cta-button">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>
+                CAPS Study Materials<br>
+                <span class="highlight">Kids Actually Want to Use</span>
+            </h1>
+            <p>Interactive study packs with space to doodle, draw mind maps, and make it their own.</p>
+            <div class="tagline">✏️ Because the best learning happens when kids personalise their materials</div>
+            <a href="#pricing" class="cta-button primary">View Packages - From R79</a>
+            
+            <div class="trust-badges">
+                <div class="badge">
+                    <span class="badge-icon">✓</span>
+                    <span>100% CAPS Aligned</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">🇿🇦</span>
+                    <span>English & Afrikaans</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">📥</span>
+                    <span>Instant Download</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">🖨️</span>
+                    <span>Print & Use Forever</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Preview -->
+    <section class="product-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>What's Included?</h2>
+                <p>Everything your child needs to succeed in Grades 4-6</p>
+            </div>
+
+            <div class="preview-grid">
+                <div class="preview-card">
+                    <div class="preview-card-header" style="background: var(--orange);">
+                        📚 Study Summaries
+                    </div>
+                    <div class="preview-card-body">
+                        <ul>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Condensed notes for every CAPS topic</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Key concepts highlighted in colour</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Space for doodles & personal notes</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Mind map sections for visual learners</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="preview-card">
+                    <div class="preview-card-header" style="background: var(--purple);">
+                        📇 Interactive Flashcards
+                    </div>
+                    <div class="preview-card-body">
+                        <ul>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Hundreds of cards per subject</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Question on front, answer on back</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Note corners for memory tricks</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Print, cut, study anywhere</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section - NEW -->
+    <section class="examples">
+        <div class="container">
+            <div class="section-header">
+                <h2>See It In Action</h2>
+                <p>Real examples from our study materials</p>
+            </div>
+
+            <div class="examples-grid">
+                <!-- English Example -->
+                <div class="example-card">
+                    <div class="example-header">
+                        <span class="example-title">Mathematics - Grade 5</span>
+                        <span class="lang-tag">English</span>
+                    </div>
+                    <div class="example-content">
+                        <h4>Fractions</h4>
+                        <p>A fraction represents <span class="example-highlight">part of a whole</span>. The top number (numerator) shows how many parts you have. The bottom number (denominator) shows how many equal parts make up the whole.</p>
+                        <p style="margin-top: 12px;"><strong>Example:</strong> In the fraction ¾, we have 3 parts out of 4 equal parts.</p>
+                        <div style="margin-top: 20px; padding: 16px; background: var(--cream); border-radius: 8px; border: 2px dashed #ccc;">
+                            <em style="color: #999; font-size: 0.9rem;">✏️ Space here for your doodles and notes...</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Afrikaans Example -->
+                <div class="example-card">
+                    <div class="example-header">
+                        <span class="example-title">Wiskunde - Graad 5</span>
+                        <span class="lang-tag" style="background: var(--green);">Afrikaans</span>
+                    </div>
+                    <div class="example-content">
+                        <h4>Breuke</h4>
+                        <p>'n Breuk verteenwoordig <span class="example-highlight">deel van 'n geheel</span>. Die boonste getal (teller) wys hoeveel dele jy het. Die onderste getal (noemer) wys hoeveel gelyke dele die geheel uitmaak.</p>
+                        <p style="margin-top: 12px;"><strong>Voorbeeld:</strong> In die breuk ¾, het ons 3 dele uit 4 gelyke dele.</p>
+                        <div style="margin-top: 20px; padding: 16px; background: var(--cream); border-radius: 8px; border: 2px dashed #ccc;">
+                            <em style="color: #999; font-size: 0.9rem;">✏️ Spasie hier vir jou krabbels en notas...</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- English Science Example -->
+                <div class="example-card">
+                    <div class="example-header">
+                        <span class="example-title">Natural Sciences - Grade 5</span>
+                        <span class="lang-tag">English</span>
+                    </div>
+                    <div class="example-content">
+                        <h4>The Water Cycle</h4>
+                        <p>Water moves continuously between <span class="example-highlight">Earth's surface and atmosphere</span> through three main processes:</p>
+                        <p style="margin-top: 12px;">
+                            <strong>1. Evaporation:</strong> Water changes from liquid to gas<br>
+                            <strong>2. Condensation:</strong> Water vapour cools and forms clouds<br>
+                            <strong>3. Precipitation:</strong> Water falls as rain, snow, or hail
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Afrikaans Science Example -->
+                <div class="example-card">
+                    <div class="example-header">
+                        <span class="example-title">Natuurwetenskappe - Graad 5</span>
+                        <span class="lang-tag" style="background: var(--green);">Afrikaans</span>
+                    </div>
+                    <div class="example-content">
+                        <h4>Die Watersiklus</h4>
+                        <p>Water beweeg deurlopend tussen <span class="example-highlight">die aarde se oppervlak en atmosfeer</span> deur drie hoofprosesse:</p>
+                        <p style="margin-top: 12px;">
+                            <strong>1. Verdamping:</strong> Water verander van vloeistof na gas<br>
+                            <strong>2. Kondensasie:</strong> Waterdamp koel af en vorm wolke<br>
+                            <strong>3. Presipitasie:</strong> Water val as reën, sneeu, of hael
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why EduDecks?</h2>
+                <p>Designed for how kids actually learn</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✏️</div>
+                    <h3>Interactive by Design</h3>
+                    <p>Not just read-only notes. Every page has dedicated spaces for doodling, drawing, and making personal connections.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Minimalist & Focused</h3>
+                    <p>No clutter, no distractions. Clean design helps students focus on what matters - the content.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Bilingual Options</h3>
+                    <p>Every subject available in English and Afrikaans. Choose your language preference for each grade.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Affordable Learning</h3>
+                    <p>Complete grade pack for R299 - less than one hour of private tutoring. Use it forever.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📥</div>
+                    <h3>Instant Access</h3>
+                    <p>Download immediately after purchase. Print at home or at any copy shop. Start studying today.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🖨️</div>
+                    <h3>Print-Friendly</h3>
+                    <p>Designed to be easy on printer ink. Works on any paper size. No fancy apps or subscriptions needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects -->
+    <section class="subjects">
+        <div class="container">
+            <div class="section-header">
+                <h2>All CAPS Subjects Covered</h2>
+                <p>Complete coverage for Grades 4, 5 & 6</p>
+            </div>
+
+            <div class="subjects-grid">
+                <div class="subject-card blue">
+                    📘 Home Language<br>(English or Afrikaans)
+                </div>
+                <div class="subject-card green">
+                    📗 First Additional Language<br>(English or Afrikaans)
+                </div>
+                <div class="subject-card orange">
+                    🔢 Mathematics / Wiskunde
+                </div>
+                <div class="subject-card purple">
+                    🔬 Natural Sciences & Technology<br>Natuurwetenskappe & Tegnologie
+                </div>
+                <div class="subject-card red">
+                    🌍 Social Sciences<br>Sosiale Wetenskappe<br>(History & Geography / Geskiedenis & Geografie)
+                </div>
+                <div class="subject-card yellow">
+                    🎨 Life Skills / Lewensvaardighede<br>(Creative Arts & PE)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grade Breakdown Section - NEW -->
+    <section class="grade-breakdown">
+        <div class="container">
+            <div class="section-header">
+                <h2>What's Included in Each Grade?</h2>
+                <p>See exactly what subjects you'll get</p>
+            </div>
+
+            <div class="grade-tabs">
+                <button class="grade-tab active" onclick="showGrade('grade4')">Grade 4</button>
+                <button class="grade-tab" onclick="showGrade('grade5')">Grade 5</button>
+                <button class="grade-tab" onclick="showGrade('grade6')">Grade 6</button>
+            </div>
+
+            <div class="grade-content-container">
+                <!-- Grade 4 -->
+                <div id="grade4" class="grade-content active">
+                    <div class="grade-intro">
+                        <h3>Grade 4 Complete Package - R299</h3>
+                        <p>All 6 subjects with study summaries, flashcards & interactive pages</p>
+                    </div>
+                    
+                    <div class="subject-list-grid">
+                        <div class="subject-list-card blue">
+                            <div class="subject-icon">📘</div>
+                            <h4>Home Language</h4>
+                            <p class="subject-lang">Choose: English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Reading comprehension</li>
+                                <li>Grammar & vocabulary</li>
+                                <li>Writing skills</li>
+                                <li>Oral communication</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card green">
+                            <div class="subject-icon">📗</div>
+                            <h4>First Additional Language</h4>
+                            <p class="subject-lang">Choose: English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Basic vocabulary</li>
+                                <li>Simple sentences</li>
+                                <li>Listening skills</li>
+                                <li>Basic grammar</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card orange">
+                            <div class="subject-icon">🔢</div>
+                            <h4>Mathematics</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Numbers & operations</li>
+                                <li>Patterns & functions</li>
+                                <li>Measurement & geometry</li>
+                                <li>Data handling</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card purple">
+                            <div class="subject-icon">🔬</div>
+                            <h4>Natural Sciences & Technology</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Life & living (plants, animals)</li>
+                                <li>Matter & materials</li>
+                                <li>Energy & change</li>
+                                <li>Earth & beyond</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card red">
+                            <div class="subject-icon">🌍</div>
+                            <h4>Social Sciences</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>History (SA & world history)</li>
+                                <li>Geography (maps & resources)</li>
+                                <li>Communities & cultures</li>
+                                <li>Heritage & landmarks</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card yellow">
+                            <div class="subject-icon">🎨</div>
+                            <h4>Life Skills</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Creative arts (visual, music, drama)</li>
+                                <li>Physical education</li>
+                                <li>Personal & social wellbeing</li>
+                                <li>Health & safety</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+                    </div>
+
+                    <div class="grade-summary">
+                        <p><strong>Total if bought separately:</strong> R474</p>
+                        <p class="savings"><strong>Complete Grade 4 Package:</strong> R299 (Save R175!)</p>
+                    </div>
+                </div>
+
+                <!-- Grade 5 -->
+                <div id="grade5" class="grade-content">
+                    <div class="grade-intro">
+                        <h3>Grade 5 Complete Package - R299</h3>
+                        <p>All 6 subjects with study summaries, flashcards & interactive pages</p>
+                    </div>
+                    
+                    <div class="subject-list-grid">
+                        <div class="subject-list-card blue">
+                            <div class="subject-icon">📘</div>
+                            <h4>Home Language</h4>
+                            <p class="subject-lang">Choose: English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Advanced comprehension</li>
+                                <li>Complex grammar structures</li>
+                                <li>Creative & informative writing</li>
+                                <li>Oral presentations</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card green">
+                            <div class="subject-icon">📗</div>
+                            <h4>First Additional Language</h4>
+                            <p class="subject-lang">Choose: English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Expanded vocabulary</li>
+                                <li>Sentence construction</li>
+                                <li>Reading & comprehension</li>
+                                <li>Intermediate grammar</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card orange">
+                            <div class="subject-icon">🔢</div>
+                            <h4>Mathematics</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Fractions, decimals & percentages</li>
+                                <li>Number patterns & sequences</li>
+                                <li>2D & 3D shapes</li>
+                                <li>Graphs & probability</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card purple">
+                            <div class="subject-icon">🔬</div>
+                            <h4>Natural Sciences & Technology</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Life systems (cells, organs)</li>
+                                <li>Properties of materials</li>
+                                <li>Energy sources & transfers</li>
+                                <li>Solar system & planets</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card red">
+                            <div class="subject-icon">🌍</div>
+                            <h4>Social Sciences</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>History (colonialism & democracy)</li>
+                                <li>Geography (climate & biomes)</li>
+                                <li>Economic systems</li>
+                                <li>Map work & coordinates</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card yellow">
+                            <div class="subject-icon">🎨</div>
+                            <h4>Life Skills</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Arts & culture projects</li>
+                                <li>Sports & fitness</li>
+                                <li>Personal development</li>
+                                <li>Social responsibility</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+                    </div>
+
+                    <div class="grade-summary">
+                        <p><strong>Total if bought separately:</strong> R474</p>
+                        <p class="savings"><strong>Complete Grade 5 Package:</strong> R299 (Save R175!)</p>
+                    </div>
+                </div>
+
+                <!-- Grade 6 -->
+                <div id="grade6" class="grade-content">
+                    <div class="grade-intro">
+                        <h3>Grade 6 Complete Package - R299</h3>
+                        <p>All 6 subjects with study summaries, flashcards & interactive pages</p>
+                    </div>
+                    
+                    <div class="subject-list-grid">
+                        <div class="subject-list-card blue">
+                            <div class="subject-icon">📘</div>
+                            <h4>Home Language</h4>
+                            <p class="subject-lang">Choose: English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Critical reading & analysis</li>
+                                <li>Advanced grammar & punctuation</li>
+                                <li>Essay & report writing</li>
+                                <li>Debates & discussions</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card green">
+                            <div class="subject-icon">📗</div>
+                            <h4>First Additional Language</h4>
+                            <p class="subject-lang">Choose: English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Fluent communication</li>
+                                <li>Complex sentence structures</li>
+                                <li>Literature & poetry</li>
+                                <li>Advanced grammar rules</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card orange">
+                            <div class="subject-icon">🔢</div>
+                            <h4>Mathematics</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Ratios, rates & proportions</li>
+                                <li>Algebraic expressions</li>
+                                <li>Geometry & transformations</li>
+                                <li>Statistics & data analysis</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card purple">
+                            <div class="subject-icon">🔬</div>
+                            <h4>Natural Sciences & Technology</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Body systems & health</li>
+                                <li>Chemical reactions</li>
+                                <li>Electricity & magnetism</li>
+                                <li>Space & astronomical objects</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card red">
+                            <div class="subject-icon">🌍</div>
+                            <h4>Social Sciences</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>History (apartheid & human rights)</li>
+                                <li>Geography (development & trade)</li>
+                                <li>Citizenship & democracy</li>
+                                <li>Global connections</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+
+                        <div class="subject-list-card yellow">
+                            <div class="subject-icon">🎨</div>
+                            <h4>Life Skills</h4>
+                            <p class="subject-lang">English or Afrikaans</p>
+                            <ul class="subject-topics">
+                                <li>Creative expression & performance</li>
+                                <li>Advanced physical skills</li>
+                                <li>Career exploration</li>
+                                <li>Life orientation & values</li>
+                            </ul>
+                            <div class="subject-price">R79 individually</div>
+                        </div>
+                    </div>
+
+                    <div class="grade-summary">
+                        <p><strong>Total if bought separately:</strong> R474</p>
+                        <p class="savings"><strong>Complete Grade 6 Package:</strong> R299 (Save R175!)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Language Section -->
+    <section class="language-section">
+        <div class="container">
+            <h3>🇿🇦 Choose Your Language / Kies Jou Taal</h3>
+            <div class="language-options">
+                <div class="lang-badge">📚 All Materials in English</div>
+                <div class="lang-badge">📚 Alles Beskikbaar in Afrikaans</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Affordable Pricing</h2>
+                <p>No subscriptions. Pay once, use forever.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Single Subject -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Single Subject</h3>
+                        <div class="subtitle">Try one subject first</div>
+                        <div class="price">R79</div>
+                        <div class="price-period">one-time payment</div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>One subject, any grade</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Study summary + flashcards</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Interactive pages with doodle spaces</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Choose English or Afrikaans</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Instant PDF download</span>
+                            </li>
+                        </ul>
+                        <div class="pricing-cta">
+                            <a href="#order" class="cta-button" onclick="openOrderModal('single')">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete Grade -->
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">BEST VALUE</div>
+                    <div class="pricing-header">
+                        <h3>Complete Grade</h3>
+                        <div class="subtitle">All 6 subjects</div>
+                        <div class="price">R299</div>
+                        <div class="price-period">Save R175!</div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>All 6 subjects</strong> for one grade</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Complete study summaries</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Full flashcard sets</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span>Interactive learning pages</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>Bonus:</strong> Parent guide</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>Bonus:</strong> Term planner</span>
+                            </li>
+                        </ul>
+                        <div class="pricing-cta">
+                            <a href="#order" class="cta-button primary" onclick="openOrderModal('grade')">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px; padding: 32px; background: var(--yellow); border-radius: 16px; border: 3px solid var(--charcoal);">
+                <h3 style="font-size: 1.8rem; margin-bottom: 16px;">💎 Ultimate Bundle: All 3 Grades</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 16px;"><strong>R799</strong> (Save R298!)</p>
+                <p style="color: #666;">Complete materials for Grades 4, 5 & 6 in your chosen language</p>
+                <a href="#order" class="cta-button" style="margin-top: 20px;" onclick="openOrderModal('bundle')">Get Ultimate Bundle</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to Transform Study Time?</h2>
+            <p>Join South African families who are making learning interactive, fun, and effective.</p>
+            <a href="#pricing" class="cta-button primary">Get Started Today</a>
+            
+            <div class="payment-options">
+                <div class="payment-option">
+                    <h4>💳 EFT Payment</h4>
+                    <p>Secure bank transfer - We'll send you our banking details via WhatsApp</p>
+                </div>
+                <div class="payment-option">
+                    <h4>📱 Order via WhatsApp</h4>
+                    <p>Quick & easy - Message us to place your order</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>EduDecks</strong> - Interactive CAPS Study Materials</p>
+            <p>Designed for South African students, Grades 4-6</p>
+            <div class="footer-links">
+                <a href="mailto:edudecks.za@gmail.com">Contact Us</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p style="margin-top: 24px; color: #999;">© 2026 EduDecks. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeOrderModal()">&times;</button>
+            <h3>Place Your Order</h3>
+            <p style="margin-bottom: 24px; color: #666;">WhatsApp us to complete your order:</p>
+
+            <div class="contact-info">
+                <p><strong>📱 WhatsApp:</strong> +27 68 447 7926</p>
+                <p><strong>📧 Email:</strong> edudecks.za@gmail.com</p>
+                <p style="margin-top: 20px; font-size: 0.95rem; color: #666;">
+                    We'll send you our banking details for EFT payment. Your study materials will be delivered within 24 hours of payment confirmation.
+                </p>
+            </div>
+
+            <a href="#" id="whatsappButton" class="whatsapp-button" target="_blank">
+                💬 Open WhatsApp
+            </a>
+
+            <p style="margin-top: 24px; text-align: center; color: #999; font-size: 0.9rem;">
+                <strong>Selected Package:</strong> <span id="selectedPackage">-</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Grade tab switching
+        function showGrade(gradeId) {
+            // Hide all grade contents
+            document.querySelectorAll('.grade-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.grade-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected grade content
+            document.getElementById(gradeId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Modal functions
+        let currentPackageType = '';
+        
+        function openOrderModal(packageType) {
+            const modal = document.getElementById('orderModal');
+            const packageDisplay = document.getElementById('selectedPackage');
+            const whatsappButton = document.getElementById('whatsappButton');
+            
+            currentPackageType = packageType;
+            
+            let packageText = '';
+            let whatsappMessage = '';
+            
+            if (packageType === 'single') {
+                packageText = 'Single Subject - R79';
+                whatsappMessage = 'Hi there! I want to buy a *Single Subject* (R79).%0A%0APlease let me know:%0A- Which grade (4, 5, or 6)?%0A- Which subject?%0A- Language (English or Afrikaans)?';
+            } else if (packageType === 'grade') {
+                packageText = 'Complete Grade (6 subjects) - R299';
+                whatsappMessage = 'Hi there! I want to buy the *Complete Grade Package* (R299) with all 6 subjects.%0A%0APlease let me know:%0A- Which grade (4, 5, or 6)?%0A- Language (English or Afrikaans)?';
+            } else if (packageType === 'bundle') {
+                packageText = 'Ultimate Bundle (All 3 Grades) - R799';
+                whatsappMessage = 'Hi there! I want to buy the *Ultimate Bundle* (R799) - all subjects for Grades 4, 5 & 6.%0A%0APlease let me know:%0A- Language (English or Afrikaans)?';
+            }
+            
+            packageDisplay.textContent = packageText;
+            whatsappButton.href = 'https://wa.me/27684477926?text=' + whatsappMessage;
+            modal.classList.add('active');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                closeOrderModal();
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') !== '#order') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
