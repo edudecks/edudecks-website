@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduDecks – CAPS Study Guides | Grade 4–12 | All Subjects</title>
+<meta name="description" content="Complete CAPS-aligned study guides for Grade 4 to 12. All subjects in Afrikaans and English. Notes, term tests, memorandums and exam prep. Instant PDF delivery."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet"/>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+:root {
+  --blue:#1565C0;--green:#2E7D32;--red:#C62828;--yellow:#F9A825;
+  --purple:#6A1B9A;--teal:#00695C;--orange:#E65100;--indigo:#283593;
+  --pink:#AD1457;--brown:#4E342E;--black:#1A1A1A;--dgrey:#424242;
+  --mgrey:#757575;--lgrey:#F5F5F5;--white:#ffffff;
+  --lblue:#E3F2FD;--lgreen:#E8F5E9;--lred:#FFEBEE;--lyellow:#FFFDE7;
+  --shadow:0 4px 24px rgba(0,0,0,0.10);--shadow-lg:0 8px 40px rgba(0,0,0,0.14);
+  --radius:16px;--font-body:'Nunito',sans-serif;--font-display:'Fraunces',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);color:var(--black);background:#f8fafc;line-height:1.6;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fade-up{animation:fadeUp 0.7s ease both;}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+
+/* Top strip */
+.top-strip{display:flex;background:var(--black);color:#fff;font-size:13px;font-weight:700;
+  justify-content:center;align-items:center;gap:32px;padding:10px 24px;flex-wrap:wrap;}
+.top-strip span{display:flex;align-items:center;gap:6px;}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--yellow);display:inline-block;}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(12px);border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--blue),var(--green),var(--red),var(--yellow)) 1;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 48px;box-shadow:0 2px 16px rgba(0,0,0,0.07);}
+.nav-logo{font-family:var(--font-display);font-size:28px;font-weight:900;color:var(--blue);letter-spacing:-.5px;}
+.nav-logo span{color:var(--yellow);}
+.nav-links{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:700;}
+.nav-links a{color:var(--dgrey);transition:color .2s;}
+.nav-links a:hover{color:var(--blue);}
+.nav-cta{background:var(--blue);color:#fff;padding:10px 24px;border-radius:30px;
+  font-weight:800;font-size:14px;transition:background .2s,transform .15s;}
+.nav-cta:hover{background:#0d47a1;transform:translateY(-1px);}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0d1b2a 0%,#1a3a5c 50%,#0d2137 100%);
+  padding:90px 48px 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;
+  grid-template-columns:1fr 400px;gap:60px;align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(249,168,37,.18);border:1.5px solid rgba(249,168,37,.4);
+  color:var(--yellow);padding:6px 16px;border-radius:30px;
+  font-size:13px;font-weight:800;letter-spacing:.5px;margin-bottom:20px;}
+.hero h1{font-family:var(--font-display);font-size:clamp(38px,5vw,58px);
+  font-weight:900;color:#fff;line-height:1.1;margin-bottom:22px;}
+.hero h1 em{font-style:normal;
+  background:linear-gradient(90deg,var(--yellow),#ffcc02,var(--yellow));
+  background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shimmer 3s linear infinite;}
+.hero-sub{color:#94a3b8;font-size:17px;margin-bottom:32px;max-width:520px;line-height:1.7;}
+.hero-sub strong{color:#e2e8f0;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{background:var(--yellow);color:var(--black);padding:16px 34px;
+  border-radius:50px;font-weight:900;font-size:17px;border:none;cursor:pointer;
+  transition:transform .15s,box-shadow .2s;box-shadow:0 4px 20px rgba(249,168,37,.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(249,168,37,.5);}
+.btn-outline{background:transparent;color:#fff;padding:16px 34px;border-radius:50px;
+  font-weight:800;font-size:17px;border:2px solid rgba(255,255,255,.3);cursor:pointer;
+  transition:border-color .2s,background .2s;}
+.btn-outline:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.07);}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px;}
+.stat-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:18px 20px;text-align:center;}
+.stat-card .num{font-family:var(--font-display);font-size:34px;font-weight:900;
+  color:var(--yellow);line-height:1;}
+.stat-card .lbl{font-size:13px;color:#94a3b8;margin-top:4px;font-weight:600;}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;padding:30px;backdrop-filter:blur(12px);
+  animation:float 4s ease-in-out infinite;}
+.hero-card-title{font-size:14px;font-weight:800;color:var(--yellow);
+  letter-spacing:.5px;margin-bottom:18px;text-transform:uppercase;}
+.guide-preview{display:flex;flex-direction:column;gap:9px;}
+.guide-item{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.08);
+  border-radius:10px;padding:11px 13px;}
+.gdot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.guide-item span{color:#e2e8f0;font-size:13px;font-weight:700;}
+.grade-tag{margin-left:auto;background:rgba(255,255,255,.12);color:#94a3b8;
+  font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;}
+
+/* Sections */
+section{padding:80px 48px;}
+.inner{max-width:1100px;margin:0 auto;}
+.stag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.5px;
+  text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:12px;}
+.stitle{font-family:var(--font-display);font-size:clamp(26px,3.5vw,40px);
+  font-weight:900;line-height:1.15;margin-bottom:16px;}
+.ssub{color:var(--mgrey);font-size:17px;max-width:620px;}
+
+/* Features */
+.features{background:#fff;}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px;}
+.feat-card{background:var(--lgrey);border-radius:var(--radius);padding:26px 22px;
+  border-top:4px solid transparent;transition:transform .2s,box-shadow .2s;position:relative;}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.feat-icon{font-size:34px;margin-bottom:13px;}
+.feat-card h3{font-size:17px;font-weight:800;margin-bottom:7px;}
+.feat-card p{font-size:14px;color:var(--mgrey);line-height:1.6;}
+
+/* Catalog */
+.catalog{background:var(--lgrey);}
+.phase-tabs{display:flex;gap:12px;margin-bottom:38px;flex-wrap:wrap;}
+.ptab{padding:11px 26px;border-radius:50px;font-weight:800;font-size:15px;
+  cursor:pointer;border:2px solid #e0e0e0;background:#fff;color:var(--dgrey);
+  transition:all .2s;}
+.ptab:hover,.ptab.active{color:#fff;border-color:transparent;}
+.ptab[data-p="all"].active,.ptab[data-p="all"]:hover{background:var(--black);}
+.ptab[data-p="ip"].active,.ptab[data-p="ip"]:hover{background:var(--blue);}
+.ptab[data-p="sp"].active,.ptab[data-p="sp"]:hover{background:var(--green);}
+.ptab[data-p="fet"].active,.ptab[data-p="fet"]:hover{background:var(--red);}
+.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:20px;}
+.scard{background:#fff;border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;}
+.scard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.scard.hidden{display:none;}
+.ctop{padding:18px 18px 14px;display:flex;align-items:flex-start;gap:13px;}
+.ciw{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;flex-shrink:0;}
+.cmeta{flex:1;min-width:0;}
+.cmeta h3{font-size:15px;font-weight:800;line-height:1.3;margin-bottom:3px;}
+.cmeta .cg{font-size:12px;font-weight:700;color:var(--mgrey);}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;padding:0 18px 12px;}
+.ctag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;}
+.cfeats{padding:10px 18px;border-top:1px solid #f0f0f0;display:flex;gap:14px;}
+.cfeat{font-size:12px;color:var(--mgrey);font-weight:600;}
+.cbottom{padding:13px 18px 17px;display:flex;align-items:center;
+  justify-content:space-between;margin-top:auto;}
+.cprice{font-family:var(--font-display);font-size:26px;font-weight:900;}
+.cpnote{font-size:12px;color:var(--mgrey);font-weight:600;}
+.cbuy{padding:10px 21px;border-radius:30px;font-weight:800;font-size:14px;
+  border:none;cursor:pointer;color:#fff;
+  transition:transform .15s,box-shadow .2s;}
+.cbuy:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.2);}
+
+/* How it works */
+.how{background:#fff;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;position:relative;}
+.steps::before{content:'';position:absolute;top:35px;left:12.5%;right:12.5%;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--green),var(--red),var(--yellow));z-index:0;}
+.step{text-align:center;padding:0 20px;position:relative;z-index:1;}
+.snum{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-family:var(--font-display);font-size:28px;
+  font-weight:900;color:#fff;margin:0 auto 18px;box-shadow:0 4px 16px rgba(0,0,0,.15);}
+.step h3{font-size:17px;font-weight:800;margin-bottom:8px;}
+.step p{font-size:14px;color:var(--mgrey);line-height:1.6;}
+
+/* Pricing */
+.pricing{background:var(--lgrey);}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px;}
+.pcard{background:#fff;border-radius:24px;padding:38px 34px;
+  box-shadow:var(--shadow);position:relative;transition:transform .2s,box-shadow .2s;}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.pcard.feat{border:3px solid var(--blue);transform:scale(1.04);}
+.pcard.feat:hover{transform:scale(1.04) translateY(-4px);}
+.pbadge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--blue);color:#fff;font-size:12px;font-weight:800;
+  padding:5px 18px;border-radius:20px;text-transform:uppercase;}
+.pcard h3{font-size:21px;font-weight:800;margin-bottom:5px;}
+.pcard .psub{color:var(--mgrey);font-size:14px;margin-bottom:22px;}
+.pbig{font-family:var(--font-display);font-size:50px;font-weight:900;line-height:1;margin-bottom:4px;}
+.pper{color:var(--mgrey);font-size:14px;margin-bottom:26px;}
+.pul{list-style:none;margin-bottom:30px;}
+.pul li{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;
+  padding:7px 0;border-bottom:1px solid #f5f5f5;}
+.pul li::before{content:'✓';font-weight:900;font-size:15px;}
+.pbtn{width:100%;padding:15px;border-radius:50px;border:none;cursor:pointer;
+  font-weight:900;font-size:17px;color:#fff;transition:opacity .2s,transform .15s;}
+.pbtn:hover{opacity:.9;transform:translateY(-1px);}
+
+/* FAQ */
+.faq{background:#fff;}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px;}
+.faq-item{background:var(--lgrey);border-radius:13px;padding:22px 26px;
+  border-left:4px solid var(--blue);}
+.faq-item h4{font-size:16px;font-weight:800;margin-bottom:9px;}
+.faq-item p{font-size:14px;color:var(--dgrey);line-height:1.7;}
+
+/* Footer */
+footer{background:var(--black);color:#94a3b8;padding:60px 48px 28px;}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;gap:46px;margin-bottom:46px;}
+.fbrand .flogo{font-family:var(--font-display);font-size:25px;font-weight:900;
+  color:#fff;margin-bottom:13px;}
+.fbrand .flogo span{color:var(--yellow);}
+.fbrand p{font-size:14px;line-height:1.7;max-width:270px;}
+footer h4{color:#fff;font-size:14px;font-weight:800;margin-bottom:14px;}
+footer ul{list-style:none;}
+footer ul li{margin-bottom:9px;font-size:14px;}
+footer ul li a{color:#94a3b8;transition:color .2s;}
+footer ul li a:hover{color:var(--yellow);}
+.fbot{max-width:1100px;margin:0 auto;border-top:1px solid rgba(255,255,255,.08);
+  padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+.fstripe{height:6px;background:linear-gradient(90deg,var(--blue) 25%,var(--green) 25% 50%,var(--red) 50% 75%,var(--yellow) 75%);}
+
+/* Modal */
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+  z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+.moverlay.open{display:flex;}
+.modal{background:#fff;border-radius:24px;padding:38px;max-width:510px;width:100%;
+  box-shadow:0 24px 80px rgba(0,0,0,.25);animation:fadeUp .3s ease;position:relative;}
+.mclose{position:absolute;top:15px;right:18px;background:none;border:none;
+  font-size:22px;cursor:pointer;color:var(--mgrey);transition:color .2s;}
+.mclose:hover{color:var(--black);}
+.mtitleb{margin-bottom:24px;}
+.mtitleb h2{font-family:var(--font-display);font-size:24px;font-weight:900;margin-bottom:3px;}
+.mtitleb p{color:var(--mgrey);font-size:14px;}
+.msbanner{border-radius:12px;padding:13px 17px;margin-bottom:22px;
+  display:flex;align-items:center;gap:11px;}
+.msname{font-weight:800;font-size:16px;}
+.msprice{font-family:var(--font-display);font-size:22px;font-weight:900;margin-left:auto;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.fg label{font-size:13px;font-weight:800;color:var(--dgrey);}
+.fg input,.fg select{padding:11px 15px;border-radius:10px;border:2px solid #e5e7eb;
+  font-family:var(--font-body);font-size:15px;transition:border-color .2s;outline:none;}
+.fg input:focus,.fg select:focus{border-color:var(--blue);}
+.dopts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px;}
+.dopt{border:2px solid #e5e7eb;border-radius:12px;padding:13px 15px;cursor:pointer;
+  transition:border-color .2s,background .2s;display:flex;align-items:center;gap:9px;}
+.dopt input[type="radio"]{accent-color:var(--blue);width:15px;height:15px;}
+.dopt.sel{border-color:var(--blue);background:var(--lblue);}
+.olbl{font-weight:800;font-size:14px;}
+.osub{font-size:12px;color:var(--mgrey);}
+#phonerow{display:none;}
+.paybtn{width:100%;padding:17px;border-radius:50px;border:none;cursor:pointer;
+  font-weight:900;font-size:17px;color:var(--black);background:var(--yellow);
+  transition:transform .15s,box-shadow .2s;box-shadow:0 4px 20px rgba(249,168,37,.35);margin-top:6px;}
+.paybtn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(249,168,37,.45);}
+.psec{text-align:center;font-size:12px;color:var(--mgrey);margin-top:10px;
+  display:flex;align-items:center;justify-content:center;gap:5px;}
+.sucstate{text-align:center;padding:16px 0;display:none;}
+.sucicon{width:78px;height:78px;border-radius:50%;background:#dcfce7;
+  display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 18px;}
+.sucstate h3{font-family:var(--font-display);font-size:25px;font-weight:900;margin-bottom:9px;}
+.sucstate p{color:var(--mgrey);font-size:15px;line-height:1.7;}
+
+/* Responsive */
+@media(max-width:900px){
+  nav{padding:13px 22px;} .nav-links{display:none;}
+  .hero{padding:55px 22px;} .hero-inner{grid-template-columns:1fr;}
+  .hero-card{display:none;} section{padding:55px 22px;}
+  .feat-grid{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);} .steps::before{display:none;}
+  .pcards{grid-template-columns:1fr;} .pcard.feat{transform:none;}
+  .faq-grid{grid-template-columns:1fr;} .footer-inner{grid-template-columns:1fr 1fr;}
+  .fbot{flex-direction:column;gap:10px;text-align:center;}
+}
+@media(max-width:600px){
+  .feat-grid,.subj-grid{grid-template-columns:1fr;} .frow{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr;} .modal{padding:26px 18px;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+  <span><span class="tdot"></span>CAPS-Aligned | Grade 4–12</span>
+  <span><span class="tdot"></span>Afrikaans &amp; English</span>
+  <span><span class="tdot"></span>Instant PDF Delivery</span>
+  <span><span class="tdot"></span>All Subjects Covered</span>
+</div>
+
+<nav>
+  <div class="nav-logo">Edu<span>Decks</span></div>
+  <ul class="nav-links">
+    <li><a href="#guides">Study Guides</a></li>
+    <li><a href="#features">What's Included</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#guides" class="nav-cta">Browse Guides →</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge fade-up">🎓 South Africa's Complete Study Guide Platform</div>
+      <h1 class="fade-up d1">CAPS Study Guides<br/>for <em>Every Subject</em><br/>Grade 4 to 12</h1>
+      <p class="hero-sub fade-up d2">Complete, <strong>CAPS-aligned study guides</strong> in Afrikaans and English. Every subject. All four terms. Includes <strong>detailed notes, term tests, memorandums</strong> and year-end exam prep — delivered instantly to your email or WhatsApp.</p>
+      <div class="hero-actions fade-up d3">
+        <a href="#guides" class="btn-primary">Browse All Guides 📚</a>
+        <a href="#how" class="btn-outline">How It Works</a>
+      </div>
+      <div class="hero-stats fade-up d4">
+        <div class="stat-card"><div class="num">65+</div><div class="lbl">Study Guides</div></div>
+        <div class="stat-card"><div class="num">Gr 4–12</div><div class="lbl">All Grades</div></div>
+        <div class="stat-card"><div class="num">2 Lang</div><div class="lbl">Afr &amp; English</div></div>
+        <div class="stat-card"><div class="num">100%</div><div class="lbl">CAPS-Aligned</div></div>
+      </div>
+    </div>
+    <div class="hero-card fade-up d2">
+      <div class="hero-card-title">📖 Available Guides</div>
+      <div class="guide-preview">
+        <div class="guide-item"><div class="gdot" style="background:var(--blue)"></div><span>Afrikaans Huistaal</span><span class="grade-tag">Gr 4–12</span></div>
+        <div class="guide-item"><div class="gdot" style="background:var(--blue)"></div><span>English Home Language</span><span class="grade-tag">Gr 4–12</span></div>
+        <div class="guide-item"><div class="gdot" style="background:var(--green)"></div><span>Mathematics / Wiskunde</span><span class="grade-tag">Gr 4–12</span></div>
+        <div class="guide-item"><div class="gdot" style="background:var(--red)"></div><span>Natural Sciences &amp; Tech</span><span class="grade-tag">Gr 4–9</span></div>
+        <div class="guide-item"><div class="gdot" style="background:var(--teal)"></div><span>Social Sciences</span><span class="grade-tag">Gr 4–9</span></div>
+        <div class="guide-item"><div class="gdot" style="background:var(--red)"></div><span>Physical Sciences</span><span class="grade-tag">Gr 10–12</span></div>
+        <div class="guide-item"><div class="gdot" style="background:var(--orange)"></div><span>Accounting</span><span class="grade-tag">Gr 10–12</span></div>
+        <div class="guide-item"><div class="gdot" style="background:var(--purple)"></div><span>Life Sciences</span><span class="grade-tag">Gr 10–12</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="inner">
+    <span class="stag" style="background:var(--lblue);color:var(--blue)">What's Inside</span>
+    <h2 class="stitle">Everything your child needs<br/>in one study guide</h2>
+    <p class="ssub">Each EduDecks guide is a comprehensive, curriculum-matched resource — not just notes.</p>
+    <div class="feat-grid">
+      <div class="feat-card" style="border-top-color:var(--blue)"><div class="feat-icon">📖</div><h3>Detailed Notes</h3><p>All four terms covered with clear explanations, definitions, key facts tables and worked examples.</p></div>
+      <div class="feat-card" style="border-top-color:var(--green)"><div class="feat-icon">📊</div><h3>Summary Tables &amp; Diagrams</h3><p>Visual summaries, comparison tables and colour-coded diagrams to make studying fast and effective.</p></div>
+      <div class="feat-card" style="border-top-color:var(--red)"><div class="feat-icon">📝</div><h3>3 Term Tests</h3><p>Full tests for each term, formatted like real school assessments with mark allocations clearly shown.</p></div>
+      <div class="feat-card" style="border-top-color:var(--yellow)"><div class="feat-icon">✅</div><h3>Full Memorandums</h3><p>Complete answers for every question in every test — so learners can check and learn from mistakes.</p></div>
+      <div class="feat-card" style="border-top-color:var(--teal)"><div class="feat-icon">🎓</div><h3>Year-End Exam</h3><p>A full year-end examination paper covering all four terms, with marks and complete memorandum.</p></div>
+      <div class="feat-card" style="border-top-color:var(--purple)"><div class="feat-icon">💡</div><h3>Tips &amp; Memory Aids</h3><p>Exam strategies, mnemonics and key points highlighted throughout to maximise exam performance.</p></div>
+      <div class="feat-card" style="border-top-color:var(--pink)"><div class="feat-icon">🌍</div><h3>Afrikaans &amp; English</h3><p>Every subject available in both languages — matching the language of instruction at your child's school.</p></div>
+      <div class="feat-card" style="border-top-color:var(--orange)"><div class="feat-icon">⚡</div><h3>Instant PDF Delivery</h3><p>Receive your guide immediately via email or WhatsApp after payment — download and start studying.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="guides">
+  <div class="inner">
+    <span class="stag" style="background:var(--lgreen);color:var(--green)">Full Catalog</span>
+    <h2 class="stitle">Browse All Study Guides</h2>
+    <p class="ssub" style="margin-bottom:30px">Filter by phase — or browse everything. All guides include notes, tests &amp; memos.</p>
+    <div class="phase-tabs">
+      <button class="ptab active" data-p="all" onclick="filterP('all',this)">📚 All Grades</button>
+      <button class="ptab" data-p="ip" onclick="filterP('ip',this)">🔵 Grade 4–6 (Intermediate)</button>
+      <button class="ptab" data-p="sp" onclick="filterP('sp',this)">🟢 Grade 7–9 (Senior Phase)</button>
+      <button class="ptab" data-p="fet" onclick="filterP('fet',this)">🔴 Grade 10–12 (FET / Matric)</button>
+    </div>
+    <div class="subj-grid" id="sg"></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="inner">
+    <span class="stag" style="background:var(--lyellow);color:var(--orange)">Simple Process</span>
+    <h2 class="stitle">How It Works</h2>
+    <p class="ssub">From browsing to studying in 4 easy steps</p>
+    <div class="steps">
+      <div class="step"><div class="snum" style="background:var(--blue)">1</div><h3>Browse &amp; Select</h3><p>Find the study guide for your child's subject, grade and language of choice.</p></div>
+      <div class="step"><div class="snum" style="background:var(--green)">2</div><h3>Fill in Details</h3><p>Enter your name, email address, and choose delivery via email or WhatsApp.</p></div>
+      <div class="step"><div class="snum" style="background:var(--red)">3</div><h3>Pay Securely</h3><p>Pay safely via Paystack — card, EFT or instant EFT. SSL secured checkout.</p></div>
+      <div class="step"><div class="snum" style="background:var(--yellow);color:var(--black)">4</div><h3>Receive &amp; Study</h3><p>Your PDF study guide is sent instantly. Download, print or study on any device.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="inner">
+    <span class="stag" style="background:var(--lred);color:var(--red)">Pricing</span>
+    <h2 class="stitle">Simple, Affordable Pricing</h2>
+    <p class="ssub">One price per guide — no subscriptions, no hidden fees. Yours to keep forever.</p>
+    <div class="pcards">
+      <div class="pcard">
+        <h3>Intermediate Phase</h3><p class="psub">Grade 4 · Grade 5 · Grade 6</p>
+        <div class="pbig" style="color:var(--blue)">R89</div><p class="pper">per study guide</p>
+        <ul class="pul"><li style="color:var(--blue)">All 4 terms of notes</li><li style="color:var(--blue)">3 term tests + memos</li><li style="color:var(--blue)">Year-end exam + memo</li><li style="color:var(--blue)">CAPS-aligned content</li><li style="color:var(--blue)">Afrikaans or English</li><li style="color:var(--blue)">Instant PDF delivery</li></ul>
+        <button class="pbtn" style="background:var(--blue)" onclick="scrollToG('ip')">Browse Grade 4–6 Guides</button>
+      </div>
+      <div class="pcard feat">
+        <div class="pbadge">Most Popular</div>
+        <h3>Senior Phase</h3><p class="psub">Grade 7 · Grade 8 · Grade 9</p>
+        <div class="pbig" style="color:var(--blue)">R89</div><p class="pper">per study guide</p>
+        <ul class="pul"><li style="color:var(--blue)">All 4 terms of notes</li><li style="color:var(--blue)">3 term tests + memos</li><li style="color:var(--blue)">Year-end exam + memo</li><li style="color:var(--blue)">CAPS-aligned content</li><li style="color:var(--blue)">Afrikaans or English</li><li style="color:var(--blue)">Instant PDF delivery</li></ul>
+        <button class="pbtn" style="background:var(--blue)" onclick="scrollToG('sp')">Browse Grade 7–9 Guides</button>
+      </div>
+      <div class="pcard">
+        <h3>FET Phase (Matric)</h3><p class="psub">Grade 10 · Grade 11 · Grade 12</p>
+        <div class="pbig" style="color:var(--red)">R99</div><p class="pper">per study guide</p>
+        <ul class="pul"><li style="color:var(--red)">All 4 terms of notes</li><li style="color:var(--red)">3 term tests + memos</li><li style="color:var(--red)">Year-end exam + memo</li><li style="color:var(--red)">CAPS-aligned content</li><li style="color:var(--red)">Afrikaans or English</li><li style="color:var(--red)">Instant PDF delivery</li></ul>
+        <button class="pbtn" style="background:var(--red)" onclick="scrollToG('fet')">Browse Grade 10–12 Guides</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="inner">
+    <span class="stag" style="background:var(--lblue);color:var(--blue)">FAQ</span>
+    <h2 class="stitle">Frequently Asked Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-item"><h4>How will I receive my study guide?</h4><p>After successful payment, your PDF study guide is sent immediately via email or WhatsApp — whichever you choose at checkout. You can download it to any device or print it at home.</p></div>
+      <div class="faq-item"><h4>Is the content CAPS-aligned?</h4><p>Yes — every EduDecks study guide is fully aligned with the South African CAPS curriculum for the relevant grade and subject. Content covers exactly what learners need for school assessments.</p></div>
+      <div class="faq-item"><h4>Can I get the guide in Afrikaans?</h4><p>Absolutely. Most subjects are available in both Afrikaans and English. Simply select the language version you need when browsing the catalog above.</p></div>
+      <div class="faq-item"><h4>What payment methods are accepted?</h4><p>We use Paystack for secure payment processing. You can pay via credit or debit card (Visa/Mastercard), instant EFT, or bank transfer. All transactions are SSL-secured.</p></div>
+      <div class="faq-item"><h4>Do the guides cover all four terms?</h4><p>Yes — every study guide covers all four terms of the school year in one document. You get the complete year's work including notes, tests and a full year-end exam.</p></div>
+      <div class="faq-item"><h4>Are memorandums included?</h4><p>Yes. Full memorandums (complete answers) are included for every term test and the year-end exam. This helps learners self-assess and understand exactly where they went wrong.</p></div>
+      <div class="faq-item"><h4>What if I don't receive my guide?</h4><p>Please check your spam/junk folder first. If you still haven't received it within 30 minutes, contact us at <strong>info@edudecks.co.za</strong> or WhatsApp us and we'll resend immediately.</p></div>
+      <div class="faq-item"><h4>Can I buy guides for multiple subjects?</h4><p>Yes — each guide is purchased individually. Add as many subjects as your child needs. Each guide is a separate PDF tailored specifically to that subject and grade.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="fstripe"></div>
+<footer>
+  <div class="footer-inner">
+    <div class="fbrand"><div class="flogo">Edu<span>Decks</span></div><p>South Africa's complete CAPS-aligned study guide platform. Helping learners from Grade 4 to Grade 12 prepare, practise and succeed.</p></div>
+    <div><h4>Quick Links</h4><ul><li><a href="#guides">Browse Guides</a></li><li><a href="#features">What's Included</a></li><li><a href="#how">How It Works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Subjects</h4><ul><li><a href="#guides">Languages (Afr/Eng)</a></li><li><a href="#guides">Mathematics</a></li><li><a href="#guides">Natural Sciences</a></li><li><a href="#guides">Physical Sciences</a></li><li><a href="#guides">Life Sciences</a></li><li><a href="#guides">All Subjects →</a></li></ul></div>
+    <div><h4>Contact Us</h4><ul><li>📧 info@edudecks.co.za</li><li>💬 WhatsApp: 0XX XXX XXXX</li><li>📘 Facebook: @EduDecks</li><li>📸 Instagram: @edudecks</li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2025 EduDecks. All rights reserved.</span><span>Secure payments via <strong style="color:#fff">Paystack</strong> 🔒</span></div>
+</footer>
+
+<div class="moverlay" id="pm">
+  <div class="modal">
+    <button class="mclose" onclick="closeM()">✕</button>
+    <div id="mform">
+      <div class="mtitleb"><h2>Complete Your Purchase</h2><p>Fill in your details and choose how you'd like to receive your PDF.</p></div>
+      <div class="msbanner" id="mban"><span style="font-size:24px">📚</span><div><div class="msname" id="mname">Subject</div><div style="font-size:13px;color:var(--mgrey)" id="msub">Grade · Language</div></div><div class="msprice" id="mprice">R89</div></div>
+      <div class="frow"><div class="fg"><label>First Name *</label><input type="text" id="fn" placeholder="e.g. Sipho" required/></div><div class="fg"><label>Last Name *</label><input type="text" id="ln" placeholder="e.g. Dlamini" required/></div></div>
+      <div class="fg"><label>Email Address *</label><input type="email" id="em" placeholder="you@example.com" required/></div>
+      <label style="font-size:13px;font-weight:800;color:var(--dgrey);display:block;margin-bottom:9px">Delivery Method *</label>
+      <div class="dopts">
+        <label class="dopt sel" id="oe" onclick="selD('email')"><input type="radio" name="del" value="email" checked/><div><div class="olbl">📧 Email</div><div class="osub">PDF sent to your inbox</div></div></label>
+        <label class="dopt" id="ow" onclick="selD('whatsapp')"><input type="radio" name="del" value="whatsapp"/><div><div class="olbl">💬 WhatsApp</div><div class="osub">PDF sent to your phone</div></div></label>
+      </div>
+      <div class="fg" id="phonerow"><label>WhatsApp Number *</label><input type="tel" id="ph" placeholder="e.g. 0821234567"/></div>
+      <button class="paybtn" onclick="doPayment()">🔒 Pay Securely with Paystack</button>
+      <div class="psec">🔒 Secured by Paystack · SSL Encrypted · Instant delivery after payment</div>
+    </div>
+    <div class="sucstate" id="ss">
+      <div class="sucicon">✅</div>
+      <h3>Payment Successful!</h3>
+      <p id="smsg">Your study guide is on its way!</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const subjects=[
+  {id:1,p:'ip',name:'Afrikaans Huistaal',lang:'Afrikaans',gr:'Gr 4 · 5 · 6',icon:'📖',col:'#1565C0',lt:'#E3F2FD',price:89,tags:['Language','HL','Afrikaans']},
+  {id:2,p:'ip',name:'English Home Language',lang:'English',gr:'Gr 4 · 5 · 6',icon:'📖',col:'#1565C0',lt:'#E3F2FD',price:89,tags:['Language','HL','English']},
+  {id:3,p:'ip',name:'Afrikaans EAT',lang:'Afrikaans',gr:'Gr 4 · 5 · 6',icon:'📗',col:'#1565C0',lt:'#E3F2FD',price:89,tags:['Language','FAL','Afrikaans']},
+  {id:4,p:'ip',name:'English FAL',lang:'English',gr:'Gr 4 · 5 · 6',icon:'📗',col:'#1565C0',lt:'#E3F2FD',price:89,tags:['Language','FAL','English']},
+  {id:5,p:'ip',name:'Wiskunde',lang:'Afrikaans',gr:'Gr 4 · 5 · 6',icon:'🔢',col:'#2E7D32',lt:'#E8F5E9',price:89,tags:['Mathematics','Afrikaans']},
+  {id:6,p:'ip',name:'Mathematics',lang:'English',gr:'Gr 4 · 5 · 6',icon:'🔢',col:'#2E7D32',lt:'#E8F5E9',price:89,tags:['Mathematics','English']},
+  {id:7,p:'ip',name:'Natuurwetenskappe & Tegnologie',lang:'Afrikaans',gr:'Gr 4 · 5 · 6',icon:'🔬',col:'#C62828',lt:'#FFEBEE',price:89,tags:['Natural Sciences','Afrikaans']},
+  {id:8,p:'ip',name:'Natural Sciences & Technology',lang:'English',gr:'Gr 4 · 5 · 6',icon:'🔬',col:'#C62828',lt:'#FFEBEE',price:89,tags:['Natural Sciences','English']},
+  {id:9,p:'ip',name:'Sosiale Wetenskappe',lang:'Afrikaans',gr:'Gr 4 · 5 · 6',icon:'🌍',col:'#00695C',lt:'#E0F2F1',price:89,tags:['Social Sciences','Afrikaans']},
+  {id:10,p:'ip',name:'Social Sciences',lang:'English',gr:'Gr 4 · 5 · 6',icon:'🌍',col:'#00695C',lt:'#E0F2F1',price:89,tags:['Social Sciences','English']},
+  {id:11,p:'ip',name:'Lewensvaardighede',lang:'Afrikaans',gr:'Gr 4 · 5 · 6',icon:'🌟',col:'#6A1B9A',lt:'#F3E5F5',price:89,tags:['Life Skills','Afrikaans']},
+  {id:12,p:'ip',name:'Life Skills',lang:'English',gr:'Gr 4 · 5 · 6',icon:'🌟',col:'#6A1B9A',lt:'#F3E5F5',price:89,tags:['Life Skills','English']},
+  {id:13,p:'sp',name:'Afrikaans Huistaal',lang:'Afrikaans',gr:'Gr 7 · 8 · 9',icon:'📖',col:'#1565C0',lt:'#E3F2FD',price:89,tags:['Language','HL','Afrikaans']},
+  {id:14,p:'sp',name:'English Home Language',lang:'English',gr:'Gr 7 · 8 · 9',icon:'📖',col:'#1565C0',lt:'#E3F2FD',price:89,tags:['Language','HL','English']},
+  {id:15,p:'sp',name:'Afrikaans FAL',lang:'Afrikaans',gr:'Gr 7 · 8 · 9',icon:'📗',col:'#1565C0',lt:'#E3F2FD',price:89,tags:['Language','FAL','Afrikaans']},
+  {id:16,p:'sp',name:'English FAL',lang:'English',gr:'Gr 7 · 8 · 9',icon:'📗',col:'#1565C0',lt:'#E3F2FD',price:89,tags:['Language','FAL','English']},
+  {id:17,p:'sp',name:'Wiskunde',lang:'Afrikaans',gr:'Gr 7 · 8 · 9',icon:'🔢',col:'#2E7D32',lt:'#E8F5E9',price:89,tags:['Mathematics','Afrikaans']},
+  {id:18,p:'sp',name:'Mathematics',lang:'English',gr:'Gr 7 · 8 · 9',icon:'🔢',col:'#2E7D32',lt:'#E8F5E9',price:89,tags:['Mathematics','English']},
+  {id:19,p:'sp',name:'Natural Sciences',lang:'English',gr:'Gr 7 · 8 · 9',icon:'🔬',col:'#C62828',lt:'#FFEBEE',price:89,tags:['Natural Sciences','English']},
+  {id:20,p:'sp',name:'Natuurwetenskappe',lang:'Afrikaans',gr:'Gr 7 · 8 · 9',icon:'🔬',col:'#C62828',lt:'#FFEBEE',price:89,tags:['Natural Sciences','Afrikaans']},
+  {id:21,p:'sp',name:'Social Sciences',lang:'English',gr:'Gr 7 · 8 · 9',icon:'🌍',col:'#00695C',lt:'#E0F2F1',price:89,tags:['Social Sciences','English']},
+  {id:22,p:'sp',name:'Sosiale Wetenskappe',lang:'Afrikaans',gr:'Gr 7 · 8 · 9',icon:'🌍',col:'#00695C',lt:'#E0F2F1',price:89,tags:['Social Sciences','Afrikaans']},
+  {id:23,p:'sp',name:'Technology',lang:'English',gr:'Gr 7 · 8 · 9',icon:'⚙️',col:'#6A1B9A',lt:'#F3E5F5',price:89,tags:['Technology','English']},
+  {id:24,p:'sp',name:'Tegnologie',lang:'Afrikaans',gr:'Gr 7 · 8 · 9',icon:'⚙️',col:'#6A1B9A',lt:'#F3E5F5',price:89,tags:['Technology','Afrikaans']},
+  {id:25,p:'sp',name:'Economic Management Sciences',lang:'English',gr:'Gr 7 · 8 · 9',icon:'💼',col:'#4E342E',lt:'#EFEBE9',price:89,tags:['EMS','Commerce','English']},
+  {id:26,p:'sp',name:'Ekonomiese Bestuurswetenskappe',lang:'Afrikaans',gr:'Gr 7 · 8 · 9',icon:'💼',col:'#4E342E',lt:'#EFEBE9',price:89,tags:['EMS','Commerce','Afrikaans']},
+  {id:27,p:'sp',name:'Life Orientation',lang:'English',gr:'Gr 7 · 8 · 9',icon:'🧠',col:'#AD1457',lt:'#FCE4EC',price:89,tags:['Life Orientation','English']},
+  {id:28,p:'sp',name:'Lewensoriëntering',lang:'Afrikaans',gr:'Gr 7 · 8 · 9',icon:'🧠',col:'#AD1457',lt:'#FCE4EC',price:89,tags:['Life Orientation','Afrikaans']},
+  {id:29,p:'sp',name:'Arts & Culture',lang:'English',gr:'Gr 7 · 8 · 9',icon:'🎨',col:'#E65100',lt:'#FFF3E0',price:89,tags:['Arts','Creative','English']},
+  {id:30,p:'fet',name:'Afrikaans Huistaal',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'📖',col:'#1565C0',lt:'#E3F2FD',price:99,tags:['Language','HL','Afrikaans']},
+  {id:31,p:'fet',name:'English Home Language',lang:'English',gr:'Gr 10 · 11 · 12',icon:'📖',col:'#1565C0',lt:'#E3F2FD',price:99,tags:['Language','HL','English']},
+  {id:32,p:'fet',name:'Afrikaans FAL',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'📗',col:'#1565C0',lt:'#E3F2FD',price:99,tags:['Language','FAL','Afrikaans']},
+  {id:33,p:'fet',name:'English FAL',lang:'English',gr:'Gr 10 · 11 · 12',icon:'📗',col:'#1565C0',lt:'#E3F2FD',price:99,tags:['Language','FAL','English']},
+  {id:34,p:'fet',name:'Mathematics',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🔢',col:'#2E7D32',lt:'#E8F5E9',price:99,tags:['Mathematics','English']},
+  {id:35,p:'fet',name:'Wiskunde',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'🔢',col:'#2E7D32',lt:'#E8F5E9',price:99,tags:['Mathematics','Afrikaans']},
+  {id:36,p:'fet',name:'Mathematical Literacy',lang:'English',gr:'Gr 10 · 11 · 12',icon:'📊',col:'#2E7D32',lt:'#E8F5E9',price:99,tags:['Math Literacy','English']},
+  {id:37,p:'fet',name:'Wiskundige Geletterdheid',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'📊',col:'#2E7D32',lt:'#E8F5E9',price:99,tags:['Math Literacy','Afrikaans']},
+  {id:38,p:'fet',name:'Physical Sciences',lang:'English',gr:'Gr 10 · 11 · 12',icon:'⚗️',col:'#C62828',lt:'#FFEBEE',price:99,tags:['Physical Sciences','English']},
+  {id:39,p:'fet',name:'Fisiese Wetenskappe',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'⚗️',col:'#C62828',lt:'#FFEBEE',price:99,tags:['Physical Sciences','Afrikaans']},
+  {id:40,p:'fet',name:'Life Sciences',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🧬',col:'#2E7D32',lt:'#E8F5E9',price:99,tags:['Life Sciences','English']},
+  {id:41,p:'fet',name:'Lewenswetenskappe',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'🧬',col:'#2E7D32',lt:'#E8F5E9',price:99,tags:['Life Sciences','Afrikaans']},
+  {id:42,p:'fet',name:'Geography',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🌍',col:'#00695C',lt:'#E0F2F1',price:99,tags:['Geography','English']},
+  {id:43,p:'fet',name:'Geografie',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'🌍',col:'#00695C',lt:'#E0F2F1',price:99,tags:['Geography','Afrikaans']},
+  {id:44,p:'fet',name:'History',lang:'English',gr:'Gr 10 · 11 · 12',icon:'📜',col:'#4E342E',lt:'#EFEBE9',price:99,tags:['History','English']},
+  {id:45,p:'fet',name:'Geskiedenis',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'📜',col:'#4E342E',lt:'#EFEBE9',price:99,tags:['History','Afrikaans']},
+  {id:46,p:'fet',name:'Accounting',lang:'English',gr:'Gr 10 · 11 · 12',icon:'💰',col:'#E65100',lt:'#FFF3E0',price:99,tags:['Accounting','Commerce','English']},
+  {id:47,p:'fet',name:'Rekeningkunde',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'💰',col:'#E65100',lt:'#FFF3E0',price:99,tags:['Accounting','Commerce','Afrikaans']},
+  {id:48,p:'fet',name:'Business Studies',lang:'English',gr:'Gr 10 · 11 · 12',icon:'💼',col:'#4E342E',lt:'#EFEBE9',price:99,tags:['Business Studies','English']},
+  {id:49,p:'fet',name:'Besigheidstudies',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'💼',col:'#4E342E',lt:'#EFEBE9',price:99,tags:['Business Studies','Afrikaans']},
+  {id:50,p:'fet',name:'Economics',lang:'English',gr:'Gr 10 · 11 · 12',icon:'📈',col:'#283593',lt:'#E8EAF6',price:99,tags:['Economics','English']},
+  {id:51,p:'fet',name:'Ekonomie',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'📈',col:'#283593',lt:'#E8EAF6',price:99,tags:['Economics','Afrikaans']},
+  {id:52,p:'fet',name:'Agricultural Sciences',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🌱',col:'#2E7D32',lt:'#E8F5E9',price:99,tags:['Agricultural Sciences','English']},
+  {id:53,p:'fet',name:'Landbouwetenskappe',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'🌱',col:'#2E7D32',lt:'#E8F5E9',price:99,tags:['Agricultural Sciences','Afrikaans']},
+  {id:54,p:'fet',name:'Computer Applications Technology',lang:'English',gr:'Gr 10 · 11 · 12',icon:'💻',col:'#00695C',lt:'#E0F2F1',price:99,tags:['CAT','Technology','English']},
+  {id:55,p:'fet',name:'Rekenaartoepassingstegnologie',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'💻',col:'#00695C',lt:'#E0F2F1',price:99,tags:['CAT','Technology','Afrikaans']},
+  {id:56,p:'fet',name:'Information Technology',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🖥️',col:'#00695C',lt:'#E0F2F1',price:99,tags:['IT','Technology','English']},
+  {id:57,p:'fet',name:'Engineering Graphics & Design',lang:'English',gr:'Gr 10 · 11 · 12',icon:'📐',col:'#4E342E',lt:'#EFEBE9',price:99,tags:['EGD','Technology','English']},
+  {id:58,p:'fet',name:'Dramatic Arts',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🎭',col:'#AD1457',lt:'#FCE4EC',price:99,tags:['Dramatic Arts','Arts','English']},
+  {id:59,p:'fet',name:'Music',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🎵',col:'#AD1457',lt:'#FCE4EC',price:99,tags:['Music','Arts','English']},
+  {id:60,p:'fet',name:'Visual Arts',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🎨',col:'#AD1457',lt:'#FCE4EC',price:99,tags:['Visual Arts','Arts','English']},
+  {id:61,p:'fet',name:'Consumer Studies',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🏠',col:'#E65100',lt:'#FFF3E0',price:99,tags:['Consumer Studies','English']},
+  {id:62,p:'fet',name:'Tourism',lang:'English',gr:'Gr 10 · 11 · 12',icon:'✈️',col:'#00695C',lt:'#E0F2F1',price:99,tags:['Tourism','English']},
+  {id:63,p:'fet',name:'Toerisme',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'✈️',col:'#00695C',lt:'#E0F2F1',price:99,tags:['Tourism','Afrikaans']},
+  {id:64,p:'fet',name:'Life Orientation',lang:'English',gr:'Gr 10 · 11 · 12',icon:'🧠',col:'#6A1B9A',lt:'#F3E5F5',price:99,tags:['Life Orientation','English']},
+  {id:65,p:'fet',name:'Lewensoriëntering',lang:'Afrikaans',gr:'Gr 10 · 11 · 12',icon:'🧠',col:'#6A1B9A',lt:'#F3E5F5',price:99,tags:['Life Orientation','Afrikaans']},
+];
+
+function renderCards(){
+  document.getElementById('sg').innerHTML=subjects.map(s=>`
+    <div class="scard" data-ph="${s.p}">
+      <div class="ctop">
+        <div class="ciw" style="background:${s.lt}"><span>${s.icon}</span></div>
+        <div class="cmeta"><h3 style="color:${s.col}">${s.name}</h3><div class="cg">${s.gr} · ${s.lang}</div></div>
+      </div>
+      <div class="ctags">${s.tags.slice(0,3).map(t=>`<span class="ctag" style="background:${s.lt};color:${s.col}">${t}</span>`).join('')}</div>
+      <div class="cfeats"><span class="cfeat">📝 3 Tests</span><span class="cfeat">✅ Memos</span><span class="cfeat">🎓 Exam</span></div>
+      <div class="cbottom">
+        <div><div class="cprice" style="color:${s.col}">R${s.price}</div><div class="cpnote">per guide · PDF</div></div>
+        <button class="cbuy" style="background:${s.col}" onclick="openM(${s.id})">Buy Now</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterP(ph,btn){
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.scard').forEach(c=>{
+    c.classList.toggle('hidden',ph!=='all'&&c.dataset.ph!==ph);
+  });
+}
+
+function scrollToG(ph){
+  document.getElementById('guides').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{const t=document.querySelector(`.ptab[data-p="${ph}"]`);if(t)filterP(ph,t);},600);
+}
+
+let cur=null;
+function openM(id){
+  cur=subjects.find(s=>s.id===id);if(!cur)return;
+  document.getElementById('mname').textContent=cur.name;
+  document.getElementById('msub').textContent=`${cur.gr} · ${cur.lang}`;
+  document.getElementById('mprice').textContent=`R${cur.price}`;
+  document.getElementById('mban').style.background=cur.lt;
+  document.getElementById('mban').style.color=cur.col;
+  document.getElementById('mprice').style.color=cur.col;
+  document.getElementById('mform').style.display='block';
+  document.getElementById('ss').style.display='none';
+  selD('email');
+  document.getElementById('pm').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeM(){document.getElementById('pm').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('pm').addEventListener('click',function(e){if(e.target===this)closeM();});
+
+function selD(m){
+  document.getElementById('oe').classList.toggle('sel',m==='email');
+  document.getElementById('ow').classList.toggle('sel',m==='whatsapp');
+  document.getElementById('phonerow').style.display=m==='whatsapp'?'flex':'none';
+  document.querySelector(`input[value="${m}"]`).checked=true;
+}
+
+function doPayment(){
+  const fn=document.getElementById('fn').value.trim();
+  const ln=document.getElementById('ln').value.trim();
+  const em=document.getElementById('em').value.trim();
+  const del=document.querySelector('input[name="del"]:checked').value;
+  const ph=document.getElementById('ph').value.trim();
+  if(!fn||!ln){alert('Please enter your full name.');return;}
+  if(!em||!em.includes('@')){alert('Please enter a valid email address.');return;}
+  if(del==='whatsapp'&&!ph){alert('Please enter your WhatsApp number.');return;}
+  const handler=PaystackPop.setup({
+    key:'pk_test_YOUR_PAYSTACK_PUBLIC_KEY_HERE',
+    email:em,
+    amount:cur.price*100,
+    currency:'ZAR',
+    ref:'ED-'+Date.now()+'-'+cur.id,
+    metadata:{custom_fields:[
+      {display_name:'Customer Name',variable_name:'customer_name',value:`${fn} ${ln}`},
+      {display_name:'Subject',variable_name:'subject',value:cur.name},
+      {display_name:'Grade',variable_name:'grade',value:cur.gr},
+      {display_name:'Language',variable_name:'language',value:cur.lang},
+      {display_name:'Delivery Method',variable_name:'delivery_method',value:del},
+      {display_name:'WhatsApp Number',variable_name:'whatsapp_number',value:ph||'N/A'},
+    ]},
+    callback:function(res){
+      const dm=del==='whatsapp'
+        ?`Your PDF will be sent to <strong>${ph}</strong> via WhatsApp shortly.`
+        :`Your PDF will be sent to <strong>${em}</strong> shortly.`;
+      document.getElementById('smsg').innerHTML=
+        `Payment confirmed! Ref: <strong>${res.reference}</strong><br/><br/>`+dm+
+        `<br/><br/>Not received within 30 min? Contact <strong>info@edudecks.co.za</strong>`;
+      document.getElementById('mform').style.display='none';
+      document.getElementById('ss').style.display='block';
+    },
+    onClose:function(){}
+  });
+  handler.openIframe();
+}
+
+renderCards();
+</script>
+</body>
+</html>
